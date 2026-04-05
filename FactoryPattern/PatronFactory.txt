@@ -1,0 +1,11 @@
+Un ejemplo real en .NET que respeta SOLID es uno donde la fábrica no conoce clases concretas mediante switch, sino que trabaja con abstracciones, deja cada implementación responsable de declarar si puede manejar un caso, y usa Dependency Injection para componer todo. 
+Eso reduce acoplamiento y mejora testabilidad, que es justo el objetivo de fábricas + DI en C#.
+
+Problema real
+Imagina una API de pagos que debe procesar distintos métodos: tarjeta, PayPal y transferencia. Si el servicio principal hace new CardPaymentProcessor() o usa un switch, queda acoplado a implementaciones concretas y cada nuevo método obliga a modificar lógica existente
+
+Una opción más limpia es separar responsabilidades así:
+	- IPaymentProcessor: contrato común.
+	- PaymentProcessorFactory: selecciona el procesador correcto.
+	- CheckoutService: solo coordina el caso de uso.
+	- Registro en DI: .NET construye dependencias automáticamente.
